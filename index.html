@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Para Fátima 💍</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
@@ -90,38 +91,6 @@ margin-bottom:35px;
 animation:fadeDown 2s ease;
 }
 
-/* IMAGENES */
-
-.gallery{
-display:flex;
-flex-direction:column;
-gap:25px;
-width:100%;
-align-items:center;
-margin-bottom:40px;
-}
-
-.photo{
-width:90%;
-max-width:340px;
-border-radius:28px;
-box-shadow:0 0 30px rgba(255,255,255,0.15);
-animation:float 6s ease-in-out infinite;
-object-fit:cover;
-}
-
-@keyframes float{
-0%{
-transform:translateY(0px);
-}
-50%{
-transform:translateY(-10px);
-}
-100%{
-transform:translateY(0px);
-}
-}
-
 /* TEXTO */
 
 .text-box{
@@ -136,6 +105,8 @@ line-height:2;
 font-size:1.08rem;
 overflow:hidden;
 }
+
+/* ANIMACIONES TEXTO */
 
 .reveal{
 opacity:0;
@@ -153,6 +124,31 @@ transform:translateY(0);
 color:#ffd6f5;
 font-weight:bold;
 font-size:1.2rem;
+}
+
+/* IMAGENES */
+
+.photo{
+width:90%;
+max-width:340px;
+border-radius:28px;
+box-shadow:0 0 30px rgba(255,255,255,0.15);
+animation:float 6s ease-in-out infinite;
+object-fit:cover;
+margin:30px auto;
+display:block;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-10px);
+}
+100%{
+transform:translateY(0px);
+}
 }
 
 /* BOTONES */
@@ -204,7 +200,7 @@ opacity:0;
 }
 }
 
-/* ANIMACIONES */
+/* ENTRADA */
 
 @keyframes fadeDown{
 from{
@@ -263,17 +259,7 @@ En cualquier universo… siempre volvería a elegirte.
 Comenzar ❤️
 </button>
 
-<!-- IMAGENES -->
-
-<div class="gallery">
-
-<img src="https://files.catbox.moe/scrwk6.jpg" class="photo">
-
-<img src="https://files.catbox.moe/qd4ur1.png" class="photo">
-
-</div>
-
-<!-- TEXTO -->
+<!-- TEXTO + IMAGENES -->
 
 <div class="text-box">
 
@@ -283,6 +269,8 @@ universos donde el cielo tenga otro color,
 donde las estrellas brillen diferente
 o donde el tiempo avance más lento.
 </p>
+
+<img src="https://files.catbox.moe/scrwk6.jpg" class="photo reveal">
 
 <p class="reveal">
 Pero estoy seguro de algo:
@@ -298,6 +286,8 @@ el destino
 o el universo…
 mi corazón siempre terminaría buscando el tuyo.
 </p>
+
+<img src="https://files.catbox.moe/qd4ur1.png" class="photo reveal">
 
 <p class="reveal">
 Y si incluso en otras vidas seguiríamos amándonos de la misma forma…
@@ -362,7 +352,7 @@ crearCorazones();
 
 }
 
-/* MENSAJE */
+/* MENSAJE FINAL */
 
 function mostrarMensaje(){
 
@@ -372,7 +362,7 @@ crearCorazones();
 
 }
 
-/* TEXTO INTERACTIVO */
+/* REVEAL SCROLL */
 
 const reveals = document.querySelectorAll(".reveal");
 
@@ -391,6 +381,24 @@ reveals[i].classList.add("active");
 }
 
 }
+
+});
+
+/* ACTIVAR LOS PRIMEROS ELEMENTOS */
+
+window.addEventListener("load", () => {
+
+setTimeout(() => {
+
+reveals.forEach((el,index)=>{
+
+setTimeout(()=>{
+el.classList.add("active");
+},index*300);
+
+});
+
+},500);
 
 });
 
