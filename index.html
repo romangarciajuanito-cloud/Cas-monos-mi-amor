@@ -27,7 +27,7 @@ font-family:'Poppins',sans-serif;
 color:white;
 }
 
-/* FONDO UNIVERSO */
+/* FONDO */
 
 .stars{
 position:fixed;
@@ -104,20 +104,23 @@ box-shadow:0 0 25px rgba(255,255,255,0.08);
 line-height:2;
 font-size:1.08rem;
 overflow:hidden;
+margin-top:30px;
 }
 
-/* ANIMACIONES TEXTO */
+/* ELEMENTOS OCULTOS */
 
-.reveal{
+.story-element{
 opacity:0;
-transform:translateY(45px);
-transition:all 1.3s ease;
-margin-bottom:25px;
+transform:translateY(40px);
+transition:1.2s ease;
+margin-bottom:28px;
+pointer-events:none;
 }
 
-.reveal.active{
+.story-element.show{
 opacity:1;
 transform:translateY(0);
+pointer-events:auto;
 }
 
 .highlight{
@@ -179,7 +182,7 @@ max-width:500px;
 line-height:1.8;
 }
 
-.show{
+.show-message{
 opacity:1;
 }
 
@@ -200,7 +203,7 @@ opacity:0;
 }
 }
 
-/* ENTRADA */
+/* ANIMACION */
 
 @keyframes fadeDown{
 from{
@@ -253,33 +256,29 @@ font-size:1.1rem;
 En cualquier universo… siempre volvería a elegirte.
 </p>
 
-<!-- BOTON INICIAL -->
-
-<button class="button" onclick="iniciarExperiencia()">
+<button class="button" id="startBtn" onclick="iniciarHistoria()">
 Comenzar ❤️
 </button>
 
-<!-- TEXTO + IMAGENES -->
-
 <div class="text-box">
 
-<p class="reveal">
+<p class="story-element">
 Tal vez existan millones de universos distintos…
 universos donde el cielo tenga otro color,
 donde las estrellas brillen diferente
 o donde el tiempo avance más lento.
 </p>
 
-<img src="https://files.catbox.moe/scrwk6.jpg" class="photo reveal">
+<img src="https://files.catbox.moe/scrwk6.jpg" class="photo story-element">
 
-<p class="reveal">
+<p class="story-element">
 Pero estoy seguro de algo:
 <span class="highlight">
 en cada uno de ellos terminaríamos encontrándonos.
 </span>
 </p>
 
-<p class="reveal">
+<p class="story-element">
 Porque no importa el lugar,
 la vida,
 el destino
@@ -287,18 +286,18 @@ o el universo…
 mi corazón siempre terminaría buscando el tuyo.
 </p>
 
-<img src="https://files.catbox.moe/qd4ur1.png" class="photo reveal">
+<img src="https://files.catbox.moe/qd4ur1.png" class="photo story-element">
 
-<p class="reveal">
+<p class="story-element">
 Y si incluso en otras vidas seguiríamos amándonos de la misma forma…
 entonces creo que esta vida tiene una respuesta muy simple:
 </p>
 
-<p class="reveal highlight">
+<p class="story-element highlight">
 Tenemos que casarnos 💍
 </p>
 
-<p class="reveal">
+<p class="story-element">
 Quiero vivir contigo cada versión de nuestra historia.
 Las noches tranquilas,
 las risas inesperadas,
@@ -307,21 +306,19 @@ y todos esos momentos pequeños
 que contigo se sienten infinitos.
 </p>
 
-<p class="reveal">
+<p class="story-element">
 Porque contigo entendí que el amor no se trata solo de encontrarse…
 sino de elegirse una y otra vez,
 sin importar el universo.
 </p>
 
-<p class="reveal highlight">
+<p class="story-element highlight">
 Y yo siempre voy a elegirte a ti, Fátima ❤️
 </p>
 
 </div>
 
-<!-- BOTON FINAL -->
-
-<button class="button" onclick="mostrarMensaje()">
+<button class="button story-element" id="finalBtn" onclick="mostrarMensaje()">
 Presiona aquí 💖
 </button>
 
@@ -339,16 +336,37 @@ Fátima… ¿te gustaría quedarte conmigo en este y en todos los universos? ✨
 
 <script>
 
-/* MUSICA */
-
 const music = document.getElementById("music");
 
-function iniciarExperiencia(){
+const elementos = document.querySelectorAll(".story-element");
+
+function iniciarHistoria(){
+
+document.getElementById("startBtn").style.display = "none";
 
 music.currentTime = 170;
 music.play();
 
 crearCorazones();
+
+elementos.forEach((elemento,index)=>{
+
+setTimeout(()=>{
+
+elemento.classList.add("show");
+
+elemento.scrollIntoView({
+behavior:"smooth",
+block:"center"
+});
+
+if(index % 2 === 0){
+crearCorazones();
+}
+
+}, index * 4500);
+
+});
 
 }
 
@@ -356,51 +374,11 @@ crearCorazones();
 
 function mostrarMensaje(){
 
-document.getElementById("mensaje").classList.add("show");
+document.getElementById("mensaje").classList.add("show-message");
 
 crearCorazones();
 
 }
-
-/* REVEAL SCROLL */
-
-const reveals = document.querySelectorAll(".reveal");
-
-window.addEventListener("scroll", () => {
-
-for(let i = 0; i < reveals.length; i++){
-
-const windowHeight = window.innerHeight;
-const elementTop = reveals[i].getBoundingClientRect().top;
-const visible = 100;
-
-if(elementTop < windowHeight - visible){
-
-reveals[i].classList.add("active");
-
-}
-
-}
-
-});
-
-/* ACTIVAR LOS PRIMEROS ELEMENTOS */
-
-window.addEventListener("load", () => {
-
-setTimeout(() => {
-
-reveals.forEach((el,index)=>{
-
-setTimeout(()=>{
-el.classList.add("active");
-},index*300);
-
-});
-
-},500);
-
-});
 
 /* CORAZONES */
 
