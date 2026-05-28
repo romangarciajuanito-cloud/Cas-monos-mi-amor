@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Fátima 💍</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#050816;
+overflow-x:hidden;
+font-family:'Poppins',sans-serif;
+color:white;
+}
+
+/* FONDO UNIVERSO */
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+top:0;
+left:0;
+background:url('https://i.imgur.com/YKY28eT.png');
+animation:moveStars 160s linear infinite;
+opacity:0.5;
+z-index:-3;
+}
+
+@keyframes moveStars{
+from{
+transform:translateY(0);
+}
+to{
+transform:translateY(-2000px);
+}
+}
+
+.gradient{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at top,#402060 0%,transparent 35%),
+radial-gradient(circle at bottom,#1d2671 0%,transparent 35%),
+linear-gradient(to bottom,#050816,#090b1a,#0f1021);
+z-index:-2;
+}
+
+/* CONTENIDO */
+
+.container{
+width:100%;
+min-height:100vh;
+padding:40px 20px 100px;
+display:flex;
+flex-direction:column;
+align-items:center;
+text-align:center;
+}
+
+/* TITULO */
+
+h1{
+font-family:'Cormorant Garamond',serif;
+font-size:3.7rem;
+margin-top:20px;
+color:#fff7ff;
+animation:fadeDown 1.5s ease;
+}
+
+.subtitle{
+font-size:1rem;
+opacity:0.8;
+margin-top:10px;
+margin-bottom:35px;
+animation:fadeDown 2s ease;
+}
+
+/* IMAGENES */
+
+.gallery{
+display:flex;
+flex-direction:column;
+gap:25px;
+width:100%;
+align-items:center;
+margin-bottom:40px;
+}
+
+.photo{
+width:90%;
+max-width:340px;
+border-radius:28px;
+box-shadow:0 0 30px rgba(255,255,255,0.15);
+animation:float 6s ease-in-out infinite;
+object-fit:cover;
+}
+
+@keyframes float{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-10px);
+}
+100%{
+transform:translateY(0px);
+}
+}
+
+/* TEXTO */
+
+.text-box{
+width:100%;
+max-width:850px;
+background:rgba(255,255,255,0.07);
+padding:30px 22px;
+border-radius:30px;
+backdrop-filter:blur(10px);
+box-shadow:0 0 25px rgba(255,255,255,0.08);
+line-height:2;
+font-size:1.08rem;
+overflow:hidden;
+}
+
+.reveal{
+opacity:0;
+transform:translateY(45px);
+transition:all 1.3s ease;
+margin-bottom:25px;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+.highlight{
+color:#ffd6f5;
+font-weight:bold;
+font-size:1.2rem;
+}
+
+/* BOTONES */
+
+.button{
+margin-top:35px;
+padding:18px 38px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+background:linear-gradient(45deg,#ff6ec7,#ff8fab);
+color:white;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 25px rgba(255,110,199,0.4);
+}
+
+.button:hover{
+transform:scale(1.07);
+}
+
+.hidden-message{
+margin-top:30px;
+font-size:1.3rem;
+opacity:0;
+transition:1s;
+max-width:500px;
+line-height:1.8;
+}
+
+.show{
+opacity:1;
+}
+
+/* CORAZONES */
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:fall linear forwards;
+z-index:999;
+pointer-events:none;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+opacity:0;
+}
+}
+
+/* ANIMACIONES */
+
+@keyframes fadeDown{
+from{
+opacity:0;
+transform:translateY(-30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* TELEFONO */
+
+@media(max-width:700px){
+
+h1{
+font-size:2.8rem;
+}
+
+.text-box{
+font-size:1rem;
+padding:25px 18px;
+line-height:1.9;
+}
+
+.subtitle{
+font-size:0.95rem;
+}
+
+.hidden-message{
+font-size:1.1rem;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+<div class="gradient"></div>
+
+<div class="container">
+
+<h1>Para Fátima ✨</h1>
+
+<p class="subtitle">
+En cualquier universo… siempre volvería a elegirte.
+</p>
+
+<!-- BOTON INICIAL -->
+
+<button class="button" onclick="iniciarExperiencia()">
+Comenzar ❤️
+</button>
+
+<!-- IMAGENES -->
+
+<div class="gallery">
+
+<img src="https://files.catbox.moe/scrwk6.jpg" class="photo">
+
+<img src="https://files.catbox.moe/qd4ur1.png" class="photo">
+
+</div>
+
+<!-- TEXTO -->
+
+<div class="text-box">
+
+<p class="reveal">
+Tal vez existan millones de universos distintos…
+universos donde el cielo tenga otro color,
+donde las estrellas brillen diferente
+o donde el tiempo avance más lento.
+</p>
+
+<p class="reveal">
+Pero estoy seguro de algo:
+<span class="highlight">
+en cada uno de ellos terminaríamos encontrándonos.
+</span>
+</p>
+
+<p class="reveal">
+Porque no importa el lugar,
+la vida,
+el destino
+o el universo…
+mi corazón siempre terminaría buscando el tuyo.
+</p>
+
+<p class="reveal">
+Y si incluso en otras vidas seguiríamos amándonos de la misma forma…
+entonces creo que esta vida tiene una respuesta muy simple:
+</p>
+
+<p class="reveal highlight">
+Tenemos que casarnos 💍
+</p>
+
+<p class="reveal">
+Quiero vivir contigo cada versión de nuestra historia.
+Las noches tranquilas,
+las risas inesperadas,
+los abrazos largos
+y todos esos momentos pequeños
+que contigo se sienten infinitos.
+</p>
+
+<p class="reveal">
+Porque contigo entendí que el amor no se trata solo de encontrarse…
+sino de elegirse una y otra vez,
+sin importar el universo.
+</p>
+
+<p class="reveal highlight">
+Y yo siempre voy a elegirte a ti, Fátima ❤️
+</p>
+
+</div>
+
+<!-- BOTON FINAL -->
+
+<button class="button" onclick="mostrarMensaje()">
+Presiona aquí 💖
+</button>
+
+<div class="hidden-message" id="mensaje">
+Fátima… ¿te gustaría quedarte conmigo en este y en todos los universos? ✨💍
+</div>
+
+</div>
+
+<!-- MUSICA -->
+
+<audio id="music" loop>
+<source src="https://files.catbox.moe/qz1ay9.m4a" type="audio/mp4">
+</audio>
+
+<script>
+
+/* MUSICA */
+
+const music = document.getElementById("music");
+
+function iniciarExperiencia(){
+
+music.currentTime = 170;
+music.play();
+
+crearCorazones();
+
+}
+
+/* MENSAJE */
+
+function mostrarMensaje(){
+
+document.getElementById("mensaje").classList.add("show");
+
+crearCorazones();
+
+}
+
+/* TEXTO INTERACTIVO */
+
+const reveals = document.querySelectorAll(".reveal");
+
+window.addEventListener("scroll", () => {
+
+for(let i = 0; i < reveals.length; i++){
+
+const windowHeight = window.innerHeight;
+const elementTop = reveals[i].getBoundingClientRect().top;
+const visible = 100;
+
+if(elementTop < windowHeight - visible){
+
+reveals[i].classList.add("active");
+
+}
+
+}
+
+});
+
+/* CORAZONES */
+
+function crearCorazones(){
+
+for(let i=0; i<25; i++){
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML = "💖";
+
+heart.style.left = Math.random() * 100 + "vw";
+
+heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+document.body.appendChild(heart);
+
+setTimeout(() => {
+heart.remove();
+},6000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
